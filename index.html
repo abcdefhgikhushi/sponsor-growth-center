@@ -21,7 +21,7 @@ const D={"camps":[{"id":"SC01","name":"Brand Discovery Email","ch":"email","owne
 let S;try{S=JSON.parse(localStorage.getItem(K)||'null')}catch(e){S=null}
 if(!S)S={opps:{},tasks:[{id:1,t:'Re-engage 8 negotiating deals with decision-maker call',o:'Riya Kapoor',d:'2025-04-08',s:'open',src:'seed'}],bud:{SC01:60000,SC02:15000,SC03:30000,SC04:25000,SC05:20000,SC06:15000},tab:'Overview'};
 const save=()=>{try{localStorage.setItem(K,JSON.stringify(S))}catch(e){}};
-const inr=n=>'₹'+(n>=1e5?(n/1e5).toFixed(2).replace(/\.?0+$/,'')+'L':n.toLocaleString('en-IN'));
+const inr=n=>(n=Math.round(n),'₹')+(n>=1e5?(n/1e5).toFixed(2).replace(/\.?0+$/,'')+'L':n.toLocaleString('en-IN'));
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const opps=()=>D.opps.map(o=>Object.assign({cash:0},o,S.opps[o.id]||{}));
 function calc(){const O=opps(),conf=O.filter(o=>o.st=='partner_confirmed');
@@ -32,7 +32,7 @@ function calc(){const O=opps(),conf=O.filter(o=>o.st=='partner_confirmed');
  return{O,cs,conf,val:conf.reduce((a,o)=>a+o.cv,0),cash:O.reduce((a,o)=>a+(+o.cash||0),0),cashEl:conf.filter(o=>o.k=='cash').reduce((a,o)=>a+o.cv,0),pipe:O.filter(o=>!['partner_confirmed','lost','withdrawn'].includes(o.st)).reduce((a,o)=>a+o.pv,0),qual:D.camps.reduce((a,c)=>a+c.qual,0)}}
 const tabs=['Overview','Campaigns','Pipeline & Cash','Tasks','AI Copilot'];
 function nav(){document.getElementById('nav').innerHTML=tabs.map(t=>`<button class="${S.tab==t?'on':''}" onclick="S.tab='${t}';save();render()">${t}</button>`).join('')}
-function ov(M){const f=[['Brands researched',D.brands],['Replied (brands)',D.camps.reduce((a,c)=>a+c.replied,0)],['Meetings held',D.camps.reduce((a,c)=>a+c.meet,0)],['Qualified brands',M.qual],['Opportunities',M.O.length],['Confirmed deals',M.conf.length]];const mx=D.brands;
+function ov(M){const f=[['Brands researched',D.brands],['Replied (brands)',109],['Meetings held',D.camps.reduce((a,c)=>a+c.meet,0)],['Qualified brands',M.qual],['Opportunities',M.O.length],['Confirmed deals',M.conf.length]];const mx=D.brands;
  const tl=D.tl,W=600,H=150,mxv=60;const pt=(i,v,m)=>`${40+i*(W-60)/(tl.length-1)},${H-10-v/m*(H-20)}`;
  return `<div class="grid"><div class="card"><small>Confirmed deals vs target</small><div class="k">${M.conf.length} / ${T0.c}</div><small class="${M.conf.length<T0.c?'':'mu'}">${M.conf.length<T0.c?'Gap '+(T0.c-M.conf.length)+' deals':'Target met'}</small></div>
  <div class="card"><small>Qualified brands vs target</small><div class="k">${M.qual} / ${T0.q}</div><small>${M.qual>=T0.q?'Target met':'Gap '+(T0.q-M.qual)}</small></div>
